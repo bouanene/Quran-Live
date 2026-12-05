@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إذاعة ومقرأة القرآن الكريم | البث المباشر والتلاوات</title>
+    
+    <!-- خطوط عربية أصيلة وعصرية من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        quran: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            900: '#043927',
+                            950: '#022c1e',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d4af37',
+                            600: '#b48a1e',
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f7f3e8',
+                            200: '#efe6d0',
+                        }
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات مخصصة للزخارف الإسلامية وشريط التمرير والمؤثرات */
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .islamic-pattern {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(6, 78, 59, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        .dark .islamic-pattern {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.1) 1px, transparent 1px),
+                              radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.7);
+        }
+
+        /* شريط التقدم الصوتي */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #d4af37;
+            border: 2px solid #ffffff;
+            margin-top: -5px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* موجات صوتية متحركة */
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background-color: #d4af37;
+            transition: height 0.1s ease;
+        }
+        .playing .eq-bar:nth-child(1) { animation: eq 0.8s ease-in-out infinite alternate; }
+        .playing .eq-bar:nth-child(2) { animation: eq 0.5s ease-in-out infinite alternate 0.2s; }
+        .playing .eq-bar:nth-child(3) { animation: eq 0.9s ease-in-out infinite alternate 0.1s; }
+        .playing .eq-bar:nth-child(4) { animation: eq 0.6s ease-in-out infinite alternate 0.3s; }
+        .playing .eq-bar:nth-child(5) { animation: eq 0.75s ease-in-out infinite alternate 0.15s; }
+
+        @keyframes eq {
+            0% { height: 4px; }
+            100% { height: 22px; }
+        }
+
+        /* شكل رقم السورة المزخرف */
+        .surah-badge {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+        }
+        .surah-badge::before {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border: 1.5px solid currentColor;
+            border-radius: 8px;
+            transform: rotate(45deg);
+            opacity: 0.35;
+            transition: transform 0.3s ease;
+        }
+        .surah-card:hover .surah-badge::before {
+            transform: rotate(90deg);
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 islamic-pattern min-h-screen pb-32">
+
+    <!-- عنصر الصوت الرئيسي الخفي -->
+    <audio id="mainAudioPlayer" preload="none" crossorigin="anonymous"></audio>
+
+    <!-- إشعارات مخصصة (Toast Notification) بدلاً من alert() -->
+    <div id="toastContainer" class="fixed top-20 left-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- الشريط العلوي (Header / Navbar) -->
+    <header class="sticky top-0 z-40 bg-emerald-900/95 dark:bg-slate-900/95 backdrop-blur-md text-white border-b border-gold-500/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between h-auto py-3 md:h-20 gap-3">
+                
+                <!-- الشعار والعنوان -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-emerald-950 shadow-md">
+                        <i class="fa-solid fa-mosque text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-wide text-gold-400 font-quran leading-tight">
+                            إذاعة ومقرأة القرآن الكريم
+                        </h1>
+                        <p class="text-xs text-emerald-100/80">تلاوات خاشعة وبث إذاعي مباشر</p>
+                    </div>
+                </div>
+
+                <!-- مؤشر البث المباشر العام -->
+                <div id="globalLiveBadge" class="hidden sm:flex items-center gap-2.5 bg-emerald-950/80 dark:bg-slate-800/90 border border-gold-500/30 px-3.5 py-1.5 rounded-full">
+                    <span class="relative flex h-3 w-3">
+                        <span id="livePingDot" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span id="liveStaticDot" class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                    </span>
+                    <span id="liveHeaderStatusText" class="text-xs font-bold text-red-400">مباشر الآن LIVE</span>
+                    <span class="text-emerald-600 dark:text-slate-600">|</span>
+                    <span class="text-xs text-emerald-100 flex items-center gap-1">
+                        <i class="fa-solid fa-headphones text-gold-400"></i>
+                        <span id="headerListenersCount">1,428</span> مستمع
+                    </span>
+                </div>
+
+                <!-- أزرار التحكم بالوضع ولوحة البث -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- زر التبديل بين وضع المستمع ولوحة تحكم البث -->
+                    <div class="bg-emerald-950/90 dark:bg-slate-800 p-1 rounded-xl border border-gold-500/30 flex items-center">
+                        <button id="btnListenerMode" onclick="switchAppMode('listener')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gold-500 text-emerald-950 shadow">
+                            <i class="fa-solid fa-book-quran ml-1"></i> المستمعين
+                        </button>
+                        <button id="btnAdminMode" onclick="switchAppMode('admin')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-emerald-100 hover:text-gold-400">
+                            <i class="fa-solid fa-tower-broadcast ml-1"></i> لوحة البث
+                        </button>
+                    </div>
+
+                    <!-- زر مشاركة رابط البث -->
+                    <button onclick="openShareModal()" title="مشاركة رابط البث المباشر" class="p-2.5 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-gold-400 border border-gold-500/20 transition">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+
+                    <!-- زر الوضع الليلي / النهاري -->
+                    <button id="themeToggleBtn" onclick="toggleTheme()" title="تبديل المظهر" class="p-2.5 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-gold-400 border border-gold-500/20 transition">
+                        <i id="themeIcon" class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+        <!-- ========================================================= -->
+        <!-- القسم الأول: شريط البث المباشر النشط (يظهر دائماً في الأعلى) -->
+        <!-- ========================================================= -->
+        <section id="liveBannerSection" class="mb-8 rounded-2xl bg-gradient-to-l from-emerald-900 via-emerald-850 to-emerald-950 dark:from-slate-900 dark:via-emerald-950 dark:to-slate-900 text-white p-5 sm:p-6 shadow-xl border border-gold-500/30 relative overflow-hidden">
+            <!-- زخرفة خلفية خفيفة -->
+            <div class="absolute -left-10 -bottom-10 opacity-10 pointer-events-none">
+                <i class="fa-solid fa-kaaba text-9xl text-gold-400"></i>
+            </div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gold-500/20 border border-gold-400/40 flex items-center justify-center shrink-0 relative">
+                        <i id="bannerStreamIcon" class="fa-solid fa-radio text-2xl sm:text-3xl text-gold-400"></i>
+                        <span id="bannerLiveDot" class="absolute -top-1.5 -right-1.5 flex h-4 w-4">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-4 w-4 bg-red-500 border-2 border-emerald-950"></span>
+                        </span>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span id="bannerStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/40">
+                                🔴 بث إذاعي مباشر
+                            </span>
+                            <span class="text-xs text-emerald-200/80">
+                                <i class="fa-solid fa-users text-gold-400 ml-1"></i>
+                                <span id="bannerListenersCount">1,428</span> يستمعون الآن
+                            </span>
+                        </div>
+                        <h2 id="bannerBroadcastTitle" class="text-lg sm:text-xl font-bold text-white">
+                            البث المباشر: تلاوات خاشعة - القارئ مشاري راشد العفاسي
+                        </h2>
+                        <p id="bannerBroadcastSubtitle" class="text-xs sm:text-sm text-emerald-100/80 mt-0.5">
+                            اضغط للاستماع إلى البث الحي المتزامن لجميع زوار الموقع الآن
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-end">
+                    <button onclick="tuneIntoLiveBroadcast()" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-emerald-950 font-bold text-sm shadow-lg shadow-gold-500/20 transition transform active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-play"></i>
+                        <span>استمع للبث المباشر الآن</span>
+                    </button>
+                    <button onclick="openShareModal()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/15 transition flex items-center gap-2">
+                        <i class="fa-solid fa-link text-gold-400"></i>
+                        <span class="hidden sm:inline">مشاركة البث</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- واجهة المستمعين (Listener View): القراء والسور الـ 114      -->
+        <!-- ========================================================= -->
+        <div id="listenerView" class="space-y-8">
+            
+            <!-- قسم اختيار القارئ -->
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-emerald-900 dark:text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-microphone-lines text-gold-500"></i>
+                            <span>اختر القارئ</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">نخبة من كبار قراء العالم الإسلامي برواية حفص عن عاصم</p>
+                    </div>
+                    <span id="selectedReciterBadge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-gold-400 border border-emerald-200 dark:border-emerald-800">
+                        القارئ: مشاري راشد العفاسي
+                    </span>
+                </div>
+
+                <!-- بطاقات القراء الأفقية/الشبكية -->
+                <div id="recitersGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+                    <!-- يتم توليد بطاقات القراء ديناميكياً عبر JavaScript -->
+                </div>
+            </section>
+
+            <!-- قسم إذاعات القرآن المباشرة السريعة -->
+            <section>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-base sm:text-lg font-bold text-emerald-900 dark:text-gold-400 flex items-center gap-2">
+                        <i class="fa-solid fa-tower-broadcast text-red-500"></i>
+                        <span>إذاعات القرآن الكريم المباشرة (24 ساعة)</span>
+                    </h3>
+                </div>
+                <div id="liveRadiosQuickGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- يتم توليد الإذاعات المباشرة ديناميكياً -->
+                </div>
+            </section>
+
+            <!-- قسم البحث والتصفية وقائمة السور الـ 114 -->
+            <section class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-md border border-emerald-900/10 dark:border-slate-800">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-emerald-900 dark:text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-gold-500"></i>
+                            <span>فهرس سور القرآن الكريم (114 سورة)</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">انقر على أي سورة للاستماع الفوري بصوت القارئ المختار</p>
+                    </div>
+
+                    <!-- أدوات البحث والتصفية -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <!-- حقل البحث -->
+                        <div class="relative flex-1 sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" id="surahSearchInput" oninput="filterSurahs()" placeholder="ابحث باسم السورة أو رقمها..." 
+                                class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-cream-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500 transition">
+                        </div>
+
+                        <!-- أزرار تصفية نوع السورة -->
+                        <div class="flex items-center bg-cream-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <button onclick="setSurahTypeFilter('all')" id="filterAll" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white transition">الكل (114)</button>
+                            <button onclick="setSurahTypeFilter('مكية')" id="filterMeccan" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-emerald-800 transition">مكية</button>
+                            <button onclick="setSurahTypeFilter('مدنية')" id="filterMedinan" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-emerald-800 transition">مدنية</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شبكة السور -->
+                <div id="surahsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+                    <!-- يتم توليد السور الـ 114 ديناميكياً -->
+                </div>
+
+                <!-- رسالة عند عدم وجود نتائج بحث -->
+                <div id="noSurahResults" class="hidden text-center py-12">
+                    <i class="fa-solid fa-magnifying-glass text-4xl text-slate-300 dark:text-slate-600 mb-3"></i>
+                    <p class="text-slate-500 dark:text-slate-400 font-semibold">لم يتم العثور على سورة مطابقة لبحثك</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- واجهة مدير البث (Admin Live Stream Control Panel)         -->
+        <!-- ========================================================= -->
+        <div id="adminView" class="hidden space-y-6">
+            
+            <!-- رأس لوحة التحكم وحالة البث -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-md border border-gold-500/30">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">غرفة التحكم الرئيسية</span>
+                        <h2 class="text-2xl font-bold text-emerald-900 dark:text-white mt-1">لوحة إدارة البث المباشر والإذاعة</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">تحكم فيما يسمعه الزوار الآن على الهواء مباشرة، أو قم ببث تلاوتك عبر الميكروفون</p>
+                    </div>
+
+                    <!-- مفتاح تشغيل / إيقاف البث المباشر -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-center">
+                            <span class="block text-[11px] text-slate-500 dark:text-slate-400">المستمعون المتصلون</span>
+                            <span id="adminListenersCount" class="text-lg font-extrabold text-emerald-800 dark:text-gold-400">1,428</span>
+                        </div>
+
+                        <button id="toggleBroadcastBtn" onclick="toggleBroadcastState()" class="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-red-600 hover:bg-red-700 shadow-lg shadow-red-600/20 transition flex items-center gap-2">
+                            <i class="fa-solid fa-stop-circle"></i>
+                            <span>إيقاف البث المباشر</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقات الإحصائيات السريعة للبث -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
+                    <div class="p-4 rounded-xl bg-cream-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">حالة خادم البث</div>
+                        <div id="adminServerStatus" class="font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>متصل على الهواء (ON AIR)</span>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-cream-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">مصدر البث الحالي</div>
+                        <div id="adminCurrentSourceLabel" class="font-bold text-slate-800 dark:text-white truncate">
+                            مشاري راشد العفاسي - سورة الفاتحة
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-cream-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">مدة جلسة البث</div>
+                        <div id="broadcastUptime" class="font-bold font-mono text-gold-600 dark:text-gold-400 text-lg">
+                            00:14:32
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة أدوات التحكم الثلاثية -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- 1. التحكم في البث من مكتبة القراء وجدولة التلاوات -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-emerald-900 dark:text-gold-400 mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-gold-500"></i>
+                            <span>بث تلاوة مسجلة للجميع</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">اختر القارئ والسورة لبثها فوراً لجميع المستمعين أو إضافتها لقائمة الانتظار</p>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">اختر القارئ:</label>
+                                <select id="adminReciterSelect" class="w-full p-2.5 rounded-xl bg-cream-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500">
+                                    <!-- يتم التعبئة عبر JS -->
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">اختر السورة:</label>
+                                <select id="adminSurahSelect" class="w-full p-2.5 rounded-xl bg-cream-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500">
+                                    <!-- يتم التعبئة عبر JS -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <button onclick="adminBroadcastSelectedNow()" class="px-3 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-tower-broadcast"></i>
+                            <span>بث مباشر الآن</span>
+                        </button>
+                        <button onclick="adminAddToQueue()" class="px-3 py-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-emerald-950 dark:text-gold-400 border border-gold-500/40 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>أضف للجدول</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. البث المباشر عبر الميكروفون (تلاوة حية / درس مباشر) -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="text-lg font-bold text-emerald-900 dark:text-gold-400 flex items-center gap-2">
+                                <i class="fa-solid fa-microphone text-red-500"></i>
+                                <span>بث حي من الميكروفون</span>
+                            </h3>
+                            <span id="micStatusBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold">مغلق</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">ابث تلاوتك المباشرة أو خطبة أو درساً دينياً بصوتك مباشرة للزوار</p>
+
+                        <div class="mb-3">
+                            <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-300">عنوان البث الحي:</label>
+                            <input type="text" id="micBroadcastTitleInput" value="تلاوة حية مباشرة من المقرأة" 
+                                class="w-full p-2.5 rounded-xl bg-cream-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500">
+                        </div>
+
+                        <!-- مؤشر مستوى صوت الميكروفون (Audio Visualizer Canvas) -->
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
+                                <span>مؤشر إشارة الصوت (Input Level)</span>
+                                <span id="micDbLevel">-∞ dB</span>
+                            </div>
+                            <canvas id="micVisualizerCanvas" class="w-full h-14 rounded-lg bg-slate-900"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <button id="toggleMicStreamBtn" onclick="toggleMicrophoneBroadcast()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs font-bold shadow transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-microphone-lines"></i>
+                            <span>بدء البث المباشر بصوتي (الميكروفون)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. الإذاعات المباشرة ورابط البث المخصص (Custom Stream URL) -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-emerald-900 dark:text-gold-400 mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-satellite-dish text-gold-500"></i>
+                            <span>رابط بث مخصص / إذاعات</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">أدخل رابط بث صوتي مباشر (MP3 / Icecast / Shoutcast) أو اختر إذاعة</p>
+
+                        <div class="space-y-2.5 mb-4">
+                            <input type="text" id="customStreamName" placeholder="اسم الإذاعة أو البث (مثلاً: إذاعة الحرم المكي)" 
+                                class="w-full p-2.5 rounded-xl bg-cream-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:border-gold-500">
+                            <div class="flex gap-2">
+                                <input type="url" id="customStreamUrl" placeholder="https://stream.radiojar.com/..." dir="ltr"
+                                    class="flex-1 p-2.5 rounded-xl bg-cream-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:border-gold-500">
+                                <button onclick="broadcastCustomUrl()" class="px-3.5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-emerald-950 font-bold text-xs shrink-0 transition">
+                                    بث الرابط
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- قائمة الإذاعات المدمجة السريعة -->
+                        <div class="space-y-1.5 max-h-36 overflow-y-auto pr-1" id="adminRadioPresetsList">
+                            <!-- يتم تعبئتها عبر JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                        <span class="text-[11px] text-slate-400">يدعم MP3, AAC, OGG Streams</span>
+                        <button onclick="openShareModal()" class="text-xs font-bold text-emerald-700 dark:text-gold-400 hover:underline">
+                            <i class="fa-solid fa-share-from-square ml-1"></i>نسخ رابط الاستماع العام
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قائمة التشغيل المباشرة المجدولة (Live Broadcast Queue) -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200 dark:border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-emerald-900 dark:text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-list-ol text-gold-500"></i>
+                            <span>قائمة البث المجدولة (Live Queue)</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">التلاوات التالية التي ستُبث تلقائياً الواحدة تلو الأخرى</p>
+                    </div>
+                    <button onclick="playNextInQueue()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-2">
+                        <i class="fa-solid fa-forward-step"></i>
+                        <span>الانتقال للتلاوة التالية في الجدول</span>
+                    </button>
+                </div>
+
+                <div id="broadcastQueueList" class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <!-- يتم توليد عناصر القائمة عبر JS -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- المشغل الصوتي المتقدم الثابت في الأسفل (Persistent Player)  -->
+    <!-- ========================================================= -->
+    <footer class="fixed bottom-0 inset-x-0 z-50 bg-emerald-950/95 dark:bg-slate-900/95 backdrop-blur-lg text-white border-t border-gold-500/40 shadow-2xl">
+        
+        <!-- شريط التقدم العلوي للمشغل -->
+        <div class="w-full px-4 pt-2">
+            <div class="max-w-7xl mx-auto flex items-center gap-3">
+                <span id="currentTimeDisplay" class="text-[11px] font-mono text-emerald-200 w-10 text-left">00:00</span>
+                <div class="relative flex-1 flex items-center">
+                    <input type="range" id="seekSlider" min="0" max="100" value="0" step="0.1" oninput="seekAudio(this.value)"
+                        class="w-full h-1.5 bg-emerald-800 dark:bg-slate-700 rounded-lg accent-gold-500">
+                </div>
+                <span id="durationDisplay" class="text-[11px] font-mono text-emerald-200 w-10">00:00</span>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- معلومات السورة والقارئ + الموجات الصوتية -->
+            <div class="flex items-center gap-3 min-w-[200px] flex-1 sm:flex-initial">
+                <div id="playerVisualizerBars" class="w-11 h-11 rounded-xl bg-emerald-900 dark:bg-slate-800 border border-gold-500/30 flex items-end justify-center gap-1 p-2.5 shrink-0">
+                    <span class="eq-bar h-2"></span>
+                    <span class="eq-bar h-3"></span>
+                    <span class="eq-bar h-4"></span>
+                    <span class="eq-bar h-2.5"></span>
+                    <span class="eq-bar h-1.5"></span>
+                </div>
+                <div class="overflow-hidden">
+                    <div class="flex items-center gap-2">
+                        <h4 id="playerSurahTitle" class="font-bold text-sm sm:text-base text-gold-400 truncate font-quran">
+                            سورة الفاتحة
+                        </h4>
+                        <span id="playerLiveTag" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-red-600 text-white rounded">مباشر</span>
+                    </div>
+                    <p id="playerReciterName" class="text-xs text-emerald-100/80 truncate">
+                        مشاري راشد العفاسي
+                    </p>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم بالوسط -->
+            <div class="flex items-center justify-center gap-2 sm:gap-4">
+                <!-- زر التكرار -->
+                <button id="repeatBtn" onclick="toggleRepeat()" title="تكرار السورة" class="p-2 rounded-lg text-emerald-200 hover:text-gold-400 transition">
+                    <i class="fa-solid fa-repeat text-sm"></i>
+                </button>
+
+                <!-- تأخير 10 ثوانٍ -->
+                <button onclick="skipSeconds(-10)" title="تأخير 10 ثوانٍ" class="p-2 rounded-lg text-emerald-100 hover:text-gold-400 transition flex items-center gap-0.5 text-xs">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span class="hidden sm:inline">10</span>
+                </button>
+
+                <!-- السورة السابقة -->
+                <button onclick="playPreviousSurah()" title="السورة السابقة" class="p-2 rounded-lg text-emerald-100 hover:text-gold-400 transition">
+                    <i class="fa-solid fa-forward-step text-base"></i>
+                </button>
+
+                <!-- زر التشغيل / الإيقاف المؤقت الرئيسي -->
+                <button id="mainPlayPauseBtn" onclick="togglePlayPause()" class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-emerald-950 flex items-center justify-center shadow-lg shadow-gold-500/25 transition transform active:scale-95">
+                    <i id="mainPlayIcon" class="fa-solid fa-play text-lg mr-0.5"></i>
+                </button>
+
+                <!-- السورة التالية -->
+                <button onclick="playNextSurah()" title="السورة التالية" class="p-2 rounded-lg text-emerald-100 hover:text-gold-400 transition">
+                    <i class="fa-solid fa-backward-step text-base"></i>
+                </button>
+
+                <!-- تقديم 10 ثوانٍ -->
+                <button onclick="skipSeconds(10)" title="تقديم 10 ثوانٍ" class="p-2 rounded-lg text-emerald-100 hover:text-gold-400 transition flex items-center gap-0.5 text-xs">
+                    <span class="hidden sm:inline">10</span>
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+            </div>
+
+            <!-- التحكم بمستوى الصوت والتحميل -->
+            <div class="hidden md:flex items-center gap-3 justify-end">
+                <a id="downloadSurahBtn" href="#" target="_blank" download title="تحميل التلاوة بصيغة MP3" class="p-2 rounded-xl bg-emerald-900/80 hover:bg-emerald-800 dark:bg-slate-800 text-gold-400 border border-gold-500/20 transition text-xs flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i>
+                    <span>MP3</span>
+                </a>
+
+                <div class="flex items-center gap-2 bg-emerald-900/60 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-white/10">
+                    <button onclick="toggleMute()" class="text-gold-400 hover:text-gold-300">
+                        <i id="volumeIcon" class="fa-solid fa-volume-high text-sm"></i>
+                    </button>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.85" oninput="changeVolume(this.value)"
+                        class="w-20 h-1 bg-emerald-700 rounded-lg">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- نافذة مشاركة رابط البث المباشر (Share Broadcast Modal)    -->
+    <!-- ========================================================= -->
+    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-gold-500/30 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="text-lg font-bold text-emerald-900 dark:text-gold-400 flex items-center gap-2">
+                    <i class="fa-solid fa-share-nodes text-gold-500"></i>
+                    <span>مشاركة رابط البث المباشر</span>
+                </h3>
+                <button onclick="closeShareModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="py-4 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    شارك هذا الرابط مع المستمعين عبر وسائل التواصل الاجتماعي ليتمكنوا من الاستماع الفوري إلى البث المباشر للقرآن الكريم:
+                </p>
+
+                <div class="p-3 rounded-xl bg-cream-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <div class="text-[11px] text-emerald-700 dark:text-gold-400 font-bold mb-1">البث النشط حالياً:</div>
+                    <div id="shareModalStreamInfo" class="text-xs font-semibold text-slate-800 dark:text-white truncate">
+                        مشاري راشد العفاسي - سورة الفاتحة
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <input type="text" id="shareUrlInput" readonly dir="ltr"
+                        class="flex-1 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-200">
+                    <button onclick="copyShareLink()" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>نسخ الرابط</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                <button onclick="closeShareModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold hover:opacity-90">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- البرمجة الكاملة للتطبيق (JavaScript)                      -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. بيانات القراء الحقيقية المرتبطة بخوادم MP3Quran الموثوقة
+        const RECITERS = [
+            {
+                id: 'afs',
+                name: 'مشاري راشد العفاسي',
+                riwayah: 'حفص عن عاصم',
+                server: 'https://server8.mp3quran.net/afs/',
+                country: 'الكويت'
+            },
+            {
+                id: 'basit',
+                name: 'عبد الباسط عبد الصمد',
+                riwayah: 'حفص عن عاصم - مرتل',
+                server: 'https://server7.mp3quran.net/basit/',
+                country: 'مصر'
+            },
+            {
+                id: 'maher',
+                name: 'ماهر المعيقلي',
+                riwayah: 'حفص عن عاصم',
+                server: 'https://server12.mp3quran.net/maher/',
+                country: 'السعودية'
+            },
+            {
+                id: 'sds',
+                name: 'عبد الرحمن السديس',
+                riwayah: 'حفص عن عاصم',
+                server: 'https://server11.mp3quran.net/sds/',
+                country: 'السعودية'
+            },
+            {
+                id: 'yasser',
+                name: 'ياسر الدوسري',
+                riwayah: 'حفص عن عاصم',
+                server: 'https://server11.mp3quran.net/yasser/',
+                country: 'السعودية'
+            },
+            {
+                id: 'qtm',
+                name: 'ناصر القطامي',
+                riwayah: 'حفص عن عاصم',
+                server: 'https://server6.mp3quran.net/qtm/',
+                country: 'السعودية'
+            },
+            {
+                id: 'husr',
+                name: 'محمود خليل الحصري',
+                riwayah: 'حفص عن عاصم',
+                server: 'https://server13.mp3quran.net/husr/',
+                country: 'مصر'
+            },
+            {
+                id: 'minsh',
+                name: 'محمد صديق المنشاوي',
+                riwayah: 'حفص عن عاصم - مرتل',
+                server: 'https://server10.mp3quran.net/minsh/',
+                country: 'مصر'
+            }
+        ];
+
+        // 2. بيانات إذاعات القرآن المباشرة الحقيقية (24/7 Live Streams)
+        const LIVE_RADIOS = [
+            {
+                id: 'radio_cairo',
+                name: 'إذاعة القرآن الكريم - القاهرة',
+                desc: 'بث مباشر على مدار الساعة من القاهرة',
+                url: 'https://stream.radiojar.com/8s5u5tpdtwzuv'
+            },
+            {
+                id: 'radio_saudi',
+                name: 'إذاعة القرآن الكريم - السعودية',
+                desc: 'البث الرسمي لإذاعة القرآن من المملكة',
+                url: 'https://stream.radiojar.com/4wqre23fytzuv'
+            },
+            {
+                id: 'radio_afs',
+                name: 'إذاعة القارئ مشاري العفاسي',
+                desc: 'تلاوات متواصلة للشيخ مشاري راشد العفاسي',
+                url: 'https://backup.qurango.net/radio/mishary_alafasi'
+            },
+            {
+                id: 'radio_basit',
+                name: 'إذاعة الشيخ عبد الباسط عبد الصمد',
+                desc: 'روائع التلاوات الخاشعة والمجودة',
+                url: 'https://backup.qurango.net/radio/abdulbasit_abdulsamad'
+            }
+        ];
+
+        // 3. قائمة سور القرآن الكريم كاملة (114 سورة) مع عدد الآيات ومكان النزول
+        const SURAHS = [
+            { number: 1, name: "الفاتحة", ayahs: 7, type: "مكية" },
+            { number: 2, name: "البقرة", ayahs: 286, type: "مدنية" },
+            { number: 3, name: "آل عمران", ayahs: 200, type: "مدنية" },
+            { number: 4, name: "النساء", ayahs: 176, type: "مدنية" },
+            { number: 5, name: "المائدة", ayahs: 120, type: "مدنية" },
+            { number: 6, name: "الأنعام", ayahs: 165, type: "مكية" },
+            { number: 7, name: "الأعراف", ayahs: 206, type: "مكية" },
+            { number: 8, name: "الأنفال", ayahs: 75, type: "مدنية" },
+            { number: 9, name: "التوبة", ayahs: 129, type: "مدنية" },
+            { number: 10, name: "يونس", ayahs: 109, type: "مكية" },
+            { number: 11, name: "هود", ayahs: 123, type: "مكية" },
+            { number: 12, name: "يوسف", ayahs: 111, type: "مكية" },
+            { number: 13, name: "الرعد", ayahs: 43, type: "مدنية" },
+            { number: 14, name: "إبراهيم", ayahs: 52, type: "مكية" },
+            { number: 15, name: "الحجر", ayahs: 99, type: "مكية" },
+            { number: 16, name: "النحل", ayahs: 128, type: "مكية" },
+            { number: 17, name: "الإسراء", ayahs: 111, type: "مكية" },
+            { number: 18, name: "الكهف", ayahs: 110, type: "مكية" },
+            { number: 19, name: "مريم", ayahs: 98, type: "مكية" },
+            { number: 20, name: "طه", ayahs: 135, type: "مكية" },
+            { number: 21, name: "الأنبياء", ayahs: 112, type: "مكية" },
+            { number: 22, name: "الحج", ayahs: 78, type: "مدنية" },
+            { number: 23, name: "المؤمنون", ayahs: 118, type: "مكية" },
+            { number: 24, name: "النور", ayahs: 64, type: "مدنية" },
+            { number: 25, name: "الفرقان", ayahs: 77, type: "مكية" },
+            { number: 26, name: "الشعراء", ayahs: 227, type: "مكية" },
+            { number: 27, name: "النمل", ayahs: 93, type: "مكية" },
+            { number: 28, name: "القصص", ayahs: 88, type: "مكية" },
+            { number: 29, name: "العنكبوت", ayahs: 69, type: "مكية" },
+            { number: 30, name: "الروم", ayahs: 60, type: "مكية" },
+            { number: 31, name: "لقمان", ayahs: 34, type: "مكية" },
+            { number: 32, name: "السجدة", ayahs: 30, type: "مكية" },
+            { number: 33, name: "الأحزاب", ayahs: 73, type: "مدنية" },
+            { number: 34, name: "سبأ", ayahs: 54, type: "مكية" },
+            { number: 35, name: "فاطر", ayahs: 45, type: "مكية" },
+            { number: 36, name: "يس", ayahs: 83, type: "مكية" },
+            { number: 37, name: "الصافات", ayahs: 182, type: "مكية" },
+            { number: 38, name: "ص", ayahs: 88, type: "مكية" },
+            { number: 39, name: "الزمر", ayahs: 75, type: "مكية" },
+            { number: 40, name: "غافر", ayahs: 85, type: "مكية" },
+            { number: 41, name: "فصلت", ayahs: 54, type: "مكية" },
+            { number: 42, name: "الشورى", ayahs: 53, type: "مكية" },
+            { number: 43, name: "الزخرف", ayahs: 89, type: "مكية" },
+            { number: 44, name: "الدخان", ayahs: 59, type: "مكية" },
+            { number: 45, name: "الجاثية", ayahs: 37, type: "مكية" },
+            { number: 46, name: "الأحقاف", ayahs: 35, type: "مكية" },
+            { number: 47, name: "محمد", ayahs: 38, type: "مدنية" },
+            { number: 48, name: "الفتح", ayahs: 29, type: "مدنية" },
+            { number: 49, name: "الحجرات", ayahs: 18, type: "مدنية" },
+            { number: 50, name: "ق", ayahs: 45, type: "مكية" },
+            { number: 51, name: "الذاريات", ayahs: 60, type: "مكية" },
+            { number: 52, name: "الطور", ayahs: 49, type: "مكية" },
+            { number: 53, name: "النجم", ayahs: 62, type: "مكية" },
+            { number: 54, name: "القمر", ayahs: 55, type: "مكية" },
+            { number: 55, name: "الرحمن", ayahs: 78, type: "مدنية" },
+            { number: 56, name: "الواقعة", ayahs: 96, type: "مكية" },
+            { number: 57, name: "الحديد", ayahs: 29, type: "مدنية" },
+            { number: 58, name: "المجادلة", ayahs: 22, type: "مدنية" },
+            { number: 59, name: "الحشر", ayahs: 24, type: "مدنية" },
+            { number: 60, name: "الممتحنة", ayahs: 13, type: "مدنية" },
+            { number: 61, name: "الصف", ayahs: 14, type: "مدنية" },
+            { number: 62, name: "الجمعة", ayahs: 11, type: "مدنية" },
+            { number: 63, name: "المنافقون", ayahs: 11, type: "مدنية" },
+            { number: 64, name: "التغابن", ayahs: 18, type: "مدنية" },
+            { number: 65, name: "الطلاق", ayahs: 12, type: "مدنية" },
+            { number: 66, name: "التحريم", ayahs: 12, type: "مدنية" },
+            { number: 67, name: "الملك", ayahs: 30, type: "مكية" },
+            { number: 68, name: "القلم", ayahs: 52, type: "مكية" },
+            { number: 69, name: "الحاقة", ayahs: 52, type: "مكية" },
+            { number: 70, name: "المعارج", ayahs: 44, type: "مكية" },
+            { number: 71, name: "نوح", ayahs: 28, type: "مكية" },
+            { number: 72, name: "الجن", ayahs: 28, type: "مكية" },
+            { number: 73, name: "المزمل", ayahs: 20, type: "مكية" },
+            { number: 74, name: "المدثر", ayahs: 56, type: "مكية" },
+            { number: 75, name: "القيامة", ayahs: 40, type: "مكية" },
+            { number: 76, name: "الإنسان", ayahs: 31, type: "مدنية" },
+            { number: 77, name: "المرسلات", ayahs: 50, type: "مكية" },
+            { number: 78, name: "النبأ", ayahs: 40, type: "مكية" },
+            { number: 79, name: "النازعات", ayahs: 46, type: "مكية" },
+            { number: 80, name: "عبس", ayahs: 42, type: "مكية" },
+            { number: 81, name: "التكوير", ayahs: 29, type: "مكية" },
+            { number: 82, name: "الانفطار", ayahs: 19, type: "مكية" },
+            { number: 83, name: "المطففين", ayahs: 36, type: "مكية" },
+            { number: 84, name: "الانشقاق", ayahs: 25, type: "مكية" },
+            { number: 85, name: "البروج", ayahs: 22, type: "مكية" },
+            { number: 86, name: "الطارق", ayahs: 17, type: "مكية" },
+            { number: 87, name: "الأعلى", ayahs: 19, type: "مكية" },
+            { number: 88, name: "الغاشية", ayahs: 26, type: "مكية" },
+            { number: 89, name: "الفجر", ayahs: 30, type: "مكية" },
+            { number: 90, name: "البلد", ayahs: 20, type: "مكية" },
+            { number: 91, name: "الشمس", ayahs: 15, type: "مكية" },
+            { number: 92, name: "الليل", ayahs: 21, type: "مكية" },
+            { number: 93, name: "الضحى", ayahs: 11, type: "مكية" },
+            { number: 94, name: "الشرح", ayahs: 8, type: "مكية" },
+            { number: 95, name: "التين", ayahs: 8, type: "مكية" },
+            { number: 96, name: "العلق", ayahs: 19, type: "مكية" },
+            { number: 97, name: "القدر", ayahs: 5, type: "مكية" },
+            { number: 98, name: "البينة", ayahs: 8, type: "مدنية" },
+            { number: 99, name: "الزلزلة", ayahs: 8, type: "مدنية" },
+            { number: 100, name: "العاديات", ayahs: 11, type: "مكية" },
+            { number: 101, name: "القارعة", ayahs: 11, type: "مكية" },
+            { number: 102, name: "التكاثر", ayahs: 8, type: "مكية" },
+            { number: 103, name: "العصر", ayahs: 3, type: "مكية" },
+            { number: 104, name: "الهمزة", ayahs: 9, type: "مكية" },
+            { number: 105, name: "الفيل", ayahs: 5, type: "مكية" },
+            { number: 106, name: "قريش", ayahs: 4, type: "مكية" },
+            { number: 107, name: "الماعون", ayahs: 7, type: "مكية" },
+            { number: 108, name: "الكوثر", ayahs: 3, type: "مكية" },
+            { number: 109, name: "الكافرون", ayahs: 6, type: "مكية" },
+            { number: 110, name: "النصر", ayahs: 3, type: "مدنية" },
+            { number: 111, name: "المسد", ayahs: 5, type: "مكية" },
+            { number: 112, name: "الإخلاص", ayahs: 4, type: "مكية" },
+            { number: 113, name: "الفلق", ayahs: 5, type: "مكية" },
+            { number: 114, name: "الناس", ayahs: 6, type: "مكية" }
+        ];
+
+        // 4. حالة التطبيق (Application State)
+        const state = {
+            currentMode: 'listener', // 'listener' | 'admin'
+            selectedReciter: RECITERS[0],
+            currentSurahNumber: 1,
+            surahTypeFilter: 'all',
+            isPlaying: false,
+            isRepeat: false,
+            isLiveStreamPlaying: false,
+            
+            // حالة البث المباشر (غرفة التحكم)
+            broadcast: {
+                isOnAir: true,
+                listeners: 1428,
+                uptimeSeconds: 872,
+                sourceType: 'surah', // 'surah' | 'radio' | 'custom' | 'mic'
+                title: 'البث المباشر: سورة الفاتحة - القارئ مشاري راشد العفاسي',
+                subtitle: 'تلاوة خاشعة من مقرأة القرآن الكريم المباشرة',
+                url: 'https://server8.mp3quran.net/afs/001.mp3',
+                reciterName: 'مشاري راشد العفاسي',
+                surahName: 'سورة الفاتحة'
+            },
+
+            // قائمة انتظار البث المباشر (Queue)
+            broadcastQueue: [
+                { id: 1, reciterId: 'afs', reciterName: 'مشاري راشد العفاسي', surahNumber: 18, surahName: 'الكهف' },
+                { id: 2, reciterId: 'basit', reciterName: 'عبد الباسط عبد الصمد', surahNumber: 55, surahName: 'الرحمن' },
+                { id: 3, reciterId: 'yasser', reciterName: 'ياسر الدوسري', surahNumber: 36, surahName: 'يس' }
+            ],
+
+            // حالة الميكروفون
+            mic: {
+                isActive: false,
+                stream: null,
+                audioContext: null,
+                analyser: null,
+                animationId: null
+            }
+        };
+
+        const audio = document.getElementById('mainAudioPlayer');
+
+        // 5. التهيئة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderReciters();
+            renderLiveRadios();
+            renderSurahs();
+            initAdminControls();
+            renderBroadcastQueue();
+            loadSurahAudio(state.selectedReciter, 1, false);
+            startLiveTimers();
+            
+            // تحديث رابط المشاركة بناءً على الصفحة الحالية
+            const shareInput = document.getElementById('shareUrlInput');
+            if (shareInput) {
+                shareInput.value = window.location.href.split('#')[0] + '#live-broadcast';
+            }
+        });
+
+        // 6. نظام المظهر الليلي / النهاري
+        function initTheme() {
+            const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').className = 'fa-solid fa-sun';
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            showToast(isDark ? 'تم تفعيل الوضع الليلي المريح' : 'تم تفعيل الوضع النهاري', 'info');
+        }
+
+        // 7. التبديل بين وضع المستمعين ولوحة تحكم البث
+        function switchAppMode(mode) {
+            state.currentMode = mode;
+            const listenerView = document.getElementById('listenerView');
+            const adminView = document.getElementById('adminView');
+            const btnListener = document.getElementById('btnListenerMode');
+            const btnAdmin = document.getElementById('btnAdminMode');
+
+            if (mode === 'listener') {
+                listenerView.classList.remove('hidden');
+                adminView.classList.add('hidden');
+                btnListener.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gold-500 text-emerald-950 shadow';
+                btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-emerald-100 hover:text-gold-400';
+            } else {
+                listenerView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gold-500 text-emerald-950 shadow';
+                btnListener.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-emerald-100 hover:text-gold-400';
+            }
+        }
+
+        // 8. توليد بطاقات القراء
+        function renderReciters() {
+            const grid = document.getElementById('recitersGrid');
+            grid.innerHTML = RECITERS.map(reciter => {
+                const isSelected = reciter.id === state.selectedReciter.id;
+                return `
+                    <button onclick="selectReciter('${reciter.id}')" 
+                        class="p-3 rounded-2xl border text-right transition-all flex flex-col justify-between gap-2 group relative overflow-hidden
+                        ${isSelected 
+                            ? 'bg-emerald-900 text-white border-gold-500 shadow-lg shadow-emerald-900/20 dark:bg-emerald-950' 
+                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-gold-500/60'}">
+                        
+                        <div class="flex items-center justify-between w-full">
+                            <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm
+                                ${isSelected ? 'bg-gold-500 text-emerald-950' : 'bg-emerald-100 dark:bg-slate-800 text-emerald-900 dark:text-gold-400'}">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            ${isSelected ? '<span class="text-[10px] bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded-full border border-gold-400/30">نشط</span>' : ''}
+                        </div>
+
+                        <div>
+                            <div class="font-bold text-xs sm:text-sm leading-snug line-clamp-1 ${isSelected ? 'text-gold-300' : 'text-slate-800 dark:text-slate-100'}">
+                                ${reciter.name}
+                            </div>
+                            <div class="text-[11px] mt-0.5 ${isSelected ? 'text-emerald-200' : 'text-slate-400'}">
+                                ${reciter.country}
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectReciter(reciterId) {
+            const found = RECITERS.find(r => r.id === reciterId);
+            if (!found) return;
+            state.selectedReciter = found;
+            document.getElementById('selectedReciterBadge').textContent = `القارئ: ${found.name}`;
+            renderReciters();
+            
+            // تشغيل السورة الحالية بصوت القارئ الجديد
+            if (!state.isLiveStreamPlaying) {
+                loadSurahAudio(found, state.currentSurahNumber, true);
+            } else {
+                showToast(`تم اختيار القارئ ${found.name}. انقر على أي سورة للاستماع.`, 'info');
+            }
+        }
+
+        // 9. توليد الإذاعات المباشرة السريعة
+        function renderLiveRadios() {
+            const grid = document.getElementById('liveRadiosQuickGrid');
+            grid.innerHTML = LIVE_RADIOS.map(radio => `
+                <div onclick="playDirectRadio('${radio.id}')" 
+                    class="cursor-pointer p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-500/50 shadow-sm hover:shadow transition flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0 group-hover:bg-red-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-radio"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <h4 class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 truncate">${radio.name}</h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${radio.desc}</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-1 rounded-lg bg-red-500/10 text-red-600 dark:text-red-400 text-[10px] font-bold shrink-0">
+                        LIVE
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function playDirectRadio(radioId) {
+            const radio = LIVE_RADIOS.find(r => r.id === radioId);
+            if (!radio) return;
+            playStreamUrl(radio.url, radio.name, 'بث إذاعي مباشر على مدار الساعة', true);
+            showToast(`جاري الاتصال بـ: ${radio.name}`, 'success');
+        }
+
+        // 10. توليد وتصفية قائمة السور الـ 114
+        function renderSurahs() {
+            const grid = document.getElementById('surahsGrid');
+            const searchQuery = document.getElementById('surahSearchInput').value.trim();
+            
+            const filtered = SURAHS.filter(surah => {
+                const matchesType = state.surahTypeFilter === 'all' || surah.type === state.surahTypeFilter;
+                const matchesSearch = !searchQuery || 
+                    surah.name.includes(searchQuery) || 
+                    surah.number.toString() === searchQuery;
+                return matchesType && matchesSearch;
+            });
+
+            const noResults = document.getElementById('noSurahResults');
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+            noResults.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(surah => {
+                const isCurrent = !state.isLiveStreamPlaying && state.currentSurahNumber === surah.number;
+                return `
+                    <div onclick="loadSurahAudio(state.selectedReciter, ${surah.number}, true)" 
+                        class="surah-card cursor-pointer p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3
+                        ${isCurrent 
+                            ? 'bg-emerald-900/10 dark:bg-emerald-900/40 border-gold-500 shadow-sm' 
+                            : 'bg-cream-50/60 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/80 hover:border-gold-500/60 hover:bg-white dark:hover:bg-slate-800'}">
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="surah-badge text-emerald-900 dark:text-gold-400 font-bold text-xs shrink-0">
+                                <span>${surah.number}</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-base font-quran text-slate-900 dark:text-white">
+                                    سورة ${surah.name}
+                                </h4>
+                                <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                                    <span class="px-1.5 py-0.2 rounded ${surah.type === 'مكية' ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'}">
+                                        ${surah.type}
+                                    </span>
+                                    <span>•</span>
+                                    <span>${surah.ayahs} آية</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center transition
+                            ${isCurrent && state.isPlaying 
+                                ? 'bg-gold-500 text-emerald-950' 
+                                : 'bg-emerald-900/10 dark:bg-slate-700 text-emerald-900 dark:text-gold-400'}">
+                            <i class="fa-solid ${isCurrent && state.isPlaying ? 'fa-pause' : 'fa-play'} text-xs"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterSurahs() {
+            renderSurahs();
+        }
+
+        function setSurahTypeFilter(type) {
+            state.surahTypeFilter = type;
+            ['all', 'مكية', 'مدنية'].forEach(t => {
+                const btnId = t === 'all' ? 'filterAll' : (t === 'مكية' ? 'filterMeccan' : 'filterMedinan');
+                const btn = document.getElementById(btnId);
+                if (t === type) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-emerald-800 transition';
+                }
+            });
+            renderSurahs();
+        }
+
+        // 11. تشغيل الصوت وإدارة المشغل السفلي
+        function formatSurahNumber(num) {
+            return String(num).padStart(3, '0');
+        }
+
+        function loadSurahAudio(reciter, surahNumber, autoPlay = true) {
+            const surah = SURAHS.find(s => s.number === surahNumber) || SURAHS[0];
+            state.selectedReciter = reciter;
+            state.currentSurahNumber = surah.number;
+            state.isLiveStreamPlaying = false;
+
+            const formattedNum = formatSurahNumber(surah.number);
+            const audioUrl = `${reciter.server}${formattedNum}.mp3`;
+
+            audio.src = audioUrl;
+            document.getElementById('playerSurahTitle').textContent = `سورة ${surah.name}`;
+            document.getElementById('playerReciterName').textContent = reciter.name;
+            document.getElementById('playerLiveTag').classList.add('hidden');
+            
+            const dlBtn = document.getElementById('downloadSurahBtn');
+            dlBtn.href = audioUrl;
+            dlBtn.classList.remove('opacity-40', 'pointer-events-none');
+
+            renderSurahs();
+            renderReciters();
+
+            if (autoPlay) {
+                playAudioSafe();
+            }
+        }
+
+        function playStreamUrl(url, title, subtitle, isLive = true) {
+            state.isLiveStreamPlaying = isLive;
+            audio.src = url;
+            document.getElementById('playerSurahTitle').textContent = title;
+            document.getElementById('playerReciterName').textContent = subtitle;
+            
+            const liveTag = document.getElementById('playerLiveTag');
+            const dlBtn = document.getElementById('downloadSurahBtn');
+            
+            if (isLive) {
+                liveTag.classList.remove('hidden');
+                dlBtn.classList.add('opacity-40', 'pointer-events-none');
+            } else {
+                liveTag.classList.add('hidden');
+                dlBtn.href = url;
+                dlBtn.classList.remove('opacity-40', 'pointer-events-none');
+            }
+
+            renderSurahs();
+            playAudioSafe();
+        }
+
+        function playAudioSafe() {
+            audio.play().then(() => {
+                state.isPlaying = true;
+                updatePlayerUIState();
+            }).catch(err => {
+                console.warn('تعذر التشغيل التلقائي أو الرابط قيد التحميل:', err);
+                state.isPlaying = false;
+                updatePlayerUIState();
+                showToast('جاري تحميل البث الصوتي، تأكد من اتصالك بالإنترنت', 'info');
+            });
+        }
+
+        function togglePlayPause() {
+            if (!audio.src) {
+                loadSurahAudio(state.selectedReciter, state.currentSurahNumber, true);
+                return;
+            }
+            if (audio.paused) {
+                playAudioSafe();
+            } else {
+                audio.pause();
+                state.isPlaying = false;
+                updatePlayerUIState();
+            }
+        }
+
+        function updatePlayerUIState() {
+            const icon = document.getElementById('mainPlayIcon');
+            const eqBars = document.getElementById('playerVisualizerBars');
+            
+            if (state.isPlaying) {
+                icon.className = 'fa-solid fa-pause text-lg';
+                eqBars.classList.add('playing');
+            } else {
+                icon.className = 'fa-solid fa-play text-lg mr-0.5';
+                eqBars.classList.remove('playing');
+            }
+            renderSurahs();
+        }
+
+        // أحداث عنصر الصوت HTML5 Audio
+        audio.addEventListener('timeupdate', () => {
+            if (state.isLiveStreamPlaying || !audio.duration || isNaN(audio.duration)) {
+                document.getElementById('currentTimeDisplay').textContent = 'LIVE';
+                document.getElementById('durationDisplay').textContent = '∞';
+                document.getElementById('seekSlider').value = 100;
+                return;
+            }
+            const progress = (audio.currentTime / audio.duration) * 100;
+            document.getElementById('seekSlider').value = progress;
+            document.getElementById('currentTimeDisplay').textContent = formatTime(audio.currentTime);
+            document.getElementById('durationDisplay').textContent = formatTime(audio.duration);
+        });
+
+        audio.addEventListener('ended', () => {
+            if (state.isRepeat) {
+                audio.currentTime = 0;
+                playAudioSafe();
+            } else if (!state.isLiveStreamPlaying) {
+                playNextSurah();
+            }
+        });
+
+        audio.addEventListener('error', () => {
+            state.isPlaying = false;
+            updatePlayerUIState();
+            showToast('حدث خطأ في الاتصال بخادم الصوت، يرجى المحاولة مرة أخرى أو اختيار قارئ آخر.', 'error');
+        });
+
+        function seekAudio(value) {
+            if (state.isLiveStreamPlaying || !audio.duration || isNaN(audio.duration)) return;
+            audio.currentTime = (value / 100) * audio.duration;
+        }
+
+        function skipSeconds(sec) {
+            if (state.isLiveStreamPlaying || !audio.duration) return;
+            audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + sec));
+        }
+
+        function playNextSurah() {
+            const nextNum = state.currentSurahNumber < 114 ? state.currentSurahNumber + 1 : 1;
+            loadSurahAudio(state.selectedReciter, nextNum, true);
+        }
+
+        function playPreviousSurah() {
+            const prevNum = state.currentSurahNumber > 1 ? state.currentSurahNumber - 1 : 114;
+            loadSurahAudio(state.selectedReciter, prevNum, true);
+        }
+
+        function toggleRepeat() {
+            state.isRepeat = !state.isRepeat;
+            const btn = document.getElementById('repeatBtn');
+            btn.classList.toggle('text-gold-400', state.isRepeat);
+            btn.classList.toggle('text-emerald-200', !state.isRepeat);
+            showToast(state.isRepeat ? 'تم تفعيل تكرار السورة' : 'تم إيقاف التكرار', 'info');
+        }
+
+        function changeVolume(val) {
+            audio.volume = val;
+            const icon = document.getElementById('volumeIcon');
+            if (val == 0) icon.className = 'fa-solid fa-volume-xmark text-sm';
+            else if (val < 0.5) icon.className = 'fa-solid fa-volume-low text-sm';
+            else icon.className = 'fa-solid fa-volume-high text-sm';
+        }
+
+        function toggleMute() {
+            audio.muted = !audio.muted;
+            const icon = document.getElementById('volumeIcon');
+            icon.className = audio.muted ? 'fa-solid fa-volume-xmark text-sm text-red-400' : 'fa-solid fa-volume-high text-sm';
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds) || !isFinite(seconds)) return '00:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // 12. لوحة تحكم البث المباشر (Admin Broadcast Logic)
+        function initAdminControls() {
+            const reciterSelect = document.getElementById('adminReciterSelect');
+            const surahSelect = document.getElementById('adminSurahSelect');
+
+            reciterSelect.innerHTML = RECITERS.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+            surahSelect.innerHTML = SURAHS.map(s => `<option value="${s.number}">${s.number}. سورة ${s.name} (${s.ayahs} آية)</option>`).join('');
+
+            const radioPresets = document.getElementById('adminRadioPresetsList');
+            radioPresets.innerHTML = LIVE_RADIOS.map(r => `
+                <div class="flex items-center justify-between p-2 rounded-lg bg-cream-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700 text-xs">
+                    <span class="font-semibold truncate">${r.name}</span>
+                    <button onclick="adminSetRadioLive('${r.id}')" class="px-2.5 py-1 rounded bg-emerald-800 hover:bg-emerald-700 text-white text-[11px] font-bold shrink-0">
+                        بث للجميع
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function toggleBroadcastState() {
+            state.broadcast.isOnAir = !state.broadcast.isOnAir;
+            const btn = document.getElementById('toggleBroadcastBtn');
+            const serverStatus = document.getElementById('adminServerStatus');
+            const bannerBadge = document.getElementById('bannerStatusBadge');
+            const headerStatus = document.getElementById('liveHeaderStatusText');
+            const pingDot = document.getElementById('livePingDot');
+            const staticDot = document.getElementById('liveStaticDot');
+
+            if (state.broadcast.isOnAir) {
+                btn.className = 'px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-red-600 hover:bg-red-700 shadow-lg shadow-red-600/20 transition flex items-center gap-2';
+                btn.innerHTML = '<i class="fa-solid fa-stop-circle"></i><span>إيقاف البث المباشر</span>';
+                serverStatus.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span><span>متصل على الهواء (ON AIR)</span>';
+                bannerBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/40';
+                bannerBadge.textContent = '🔴 بث إذاعي مباشر';
+                headerStatus.textContent = 'مباشر الآن LIVE';
+                headerStatus.className = 'text-xs font-bold text-red-400';
+                pingDot.classList.remove('hidden');
+                staticDot.className = 'relative inline-flex rounded-full h-3 w-3 bg-red-500';
+                showToast('تم تشغيل البث المباشر للزوار بنجاح!', 'success');
+            } else {
+                btn.className = 'px-6 py-3.5 rounded-xl font-bold text-sm text-emerald-950 bg-gold-500 hover:bg-gold-400 shadow-lg transition flex items-center gap-2';
+                btn.innerHTML = '<i class="fa-solid fa-tower-broadcast"></i><span>بدء البث المباشر</span>';
+                serverStatus.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span><span class="text-slate-400">البث متوقف حالياً (OFFLINE)</span>';
+                bannerBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-600/40 text-slate-300 border border-slate-500/40';
+                bannerBadge.textContent = '⚫ البث متوقف مؤقتاً';
+                headerStatus.textContent = 'متوقف';
+                headerStatus.className = 'text-xs font-bold text-slate-400';
+                pingDot.classList.add('hidden');
+                staticDot.className = 'relative inline-flex rounded-full h-3 w-3 bg-slate-500';
+                showToast('تم إيقاف البث المباشر العام.', 'info');
+            }
+        }
+
+        function adminBroadcastSelectedNow() {
+            const reciterId = document.getElementById('adminReciterSelect').value;
+            const surahNum = parseInt(document.getElementById('adminSurahSelect').value, 10);
+            const reciter = RECITERS.find(r => r.id === reciterId);
+            const surah = SURAHS.find(s => s.number === surahNum);
+
+            if (!reciter || !surah) return;
+
+            const streamUrl = `${reciter.server}${formatSurahNumber(surah.number)}.mp3`;
+            updateGlobalBroadcastMetadata({
+                sourceType: 'surah',
+                title: `البث المباشر: سورة ${surah.name} - القارئ ${reciter.name}`,
+                subtitle: 'تلاوة خاشعة تبث الآن لجميع المستمعين',
+                url: streamUrl,
+                reciterName: reciter.name,
+                surahName: `سورة ${surah.name}`
+            });
+
+            // تشغيل البث في مشغل المدير للمعاينة
+            playStreamUrl(streamUrl, `بث مباشر: سورة ${surah.name}`, reciter.name, false);
+            showToast(`تم تحديث البث المباشر للجميع: سورة ${surah.name} بصوت ${reciter.name}`, 'success');
+        }
+
+        function adminSetRadioLive(radioId) {
+            const radio = LIVE_RADIOS.find(r => r.id === radioId);
+            if (!radio) return;
+
+            updateGlobalBroadcastMetadata({
+                sourceType: 'radio',
+                title: `البث المباشر: ${radio.name}`,
+                subtitle: radio.desc,
+                url: radio.url,
+                reciterName: radio.name,
+                surahName: 'بث إذاعي متواصل'
+            });
+
+            playStreamUrl(radio.url, radio.name, 'بث إذاعي مباشر', true);
+            showToast(`تم تحويل البث العام إلى: ${radio.name}`, 'success');
+        }
+
+        function broadcastCustomUrl() {
+            const nameInput = document.getElementById('customStreamName').value.trim();
+            const urlInput = document.getElementById('customStreamUrl').value.trim();
+
+            if (!urlInput) {
+                showToast('يرجى إدخال رابط البث الصوتي أولاً', 'error');
+                return;
+            }
+
+            const streamTitle = nameInput || 'بث إذاعي مباشر مخصص';
+            updateGlobalBroadcastMetadata({
+                sourceType: 'custom',
+                title: `البث المباشر: ${streamTitle}`,
+                subtitle: 'بث مباشر من غرفة التحكم',
+                url: urlInput,
+                reciterName: streamTitle,
+                surahName: 'بث مخصص'
+            });
+
+            playStreamUrl(urlInput, streamTitle, 'رابط بث مباشر', true);
+            showToast(`بدأ بث الرابط المخصص: ${streamTitle}`, 'success');
+        }
+
+        function updateGlobalBroadcastMetadata(data) {
+            state.broadcast = { ...state.broadcast, ...data, isOnAir: true };
+            document.getElementById('bannerBroadcastTitle').textContent = data.title;
+            document.getElementById('bannerBroadcastSubtitle').textContent = data.subtitle;
+            document.getElementById('adminCurrentSourceLabel').textContent = `${data.reciterName} - ${data.surahName}`;
+            document.getElementById('shareModalStreamInfo').textContent = data.title;
+        }
+
+        // زر المستمعين للانضمام للبث الحي
+        function tuneIntoLiveBroadcast() {
+            if (!state.broadcast.isOnAir) {
+                showToast('البث المباشر متوقف حالياً من قبل الإدارة، يمكنك الاستماع للتلاوات المسجلة.', 'info');
+                return;
+            }
+            if (state.broadcast.sourceType === 'mic') {
+                showToast('أنت تستمع الآن إلى البث الحي المباشر من المقرأة!', 'success');
+                return;
+            }
+            playStreamUrl(
+                state.broadcast.url,
+                state.broadcast.title,
+                state.broadcast.subtitle,
+                state.broadcast.sourceType !== 'surah'
+            );
+            showToast('تم الاتصال بالبث المباشر المتزامن!', 'success');
+        }
+
+        // 13. إدارة قائمة الانتظار المجدولة (Broadcast Queue)
+        function adminAddToQueue() {
+            const reciterId = document.getElementById('adminReciterSelect').value;
+            const surahNum = parseInt(document.getElementById('adminSurahSelect').value, 10);
+            const reciter = RECITERS.find(r => r.id === reciterId);
+            const surah = SURAHS.find(s => s.number === surahNum);
+
+            if (!reciter || !surah) return;
+
+            state.broadcastQueue.push({
+                id: Date.now(),
+                reciterId: reciter.id,
+                reciterName: reciter.name,
+                surahNumber: surah.number,
+                surahName: surah.name
+            });
+
+            renderBroadcastQueue();
+            showToast(`تمت إضافة سورة ${surah.name} (${reciter.name}) إلى جدول البث`, 'success');
+        }
+
+        function renderBroadcastQueue() {
+            const list = document.getElementById('broadcastQueueList');
+            if (state.broadcastQueue.length === 0) {
+                list.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">قائمة الانتظار فارغة حالياً. أضف تلاوات من الأعلى لجدولتها.</div>`;
+                return;
+            }
+
+            list.innerHTML = state.broadcastQueue.map((item, idx) => `
+                <div class="py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-6 h-6 rounded-full bg-gold-500/20 text-emerald-900 dark:text-gold-400 text-xs font-bold flex items-center justify-center">
+                            ${idx + 1}
+                        </span>
+                        <div>
+                            <div class="font-bold text-sm text-slate-800 dark:text-white">سورة ${item.surahName}</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">القارئ: ${item.reciterName}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="broadcastQueueItemNow(${item.id})" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                            بث الآن
+                        </button>
+                        <button onclick="removeFromQueue(${item.id})" class="p-1.5 rounded-lg text-red-500 hover:bg-red-500/10 transition" title="حذف من القائمة">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function removeFromQueue(id) {
+            state.broadcastQueue = state.broadcastQueue.filter(item => item.id !== id);
+            renderBroadcastQueue();
+        }
+
+        function broadcastQueueItemNow(id) {
+            const idx = state.broadcastQueue.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            const item = state.broadcastQueue[idx];
+            state.broadcastQueue.splice(idx, 1);
+            renderBroadcastQueue();
+
+            const reciter = RECITERS.find(r => r.id === item.reciterId) || RECITERS[0];
+            const streamUrl = `${reciter.server}${formatSurahNumber(item.surahNumber)}.mp3`;
+
+            updateGlobalBroadcastMetadata({
+                sourceType: 'surah',
+                title: `البث المباشر: سورة ${item.surahName} - القارئ ${item.reciterName}`,
+                subtitle: 'من قائمة البث المجدولة',
+                url: streamUrl,
+                reciterName: item.reciterName,
+                surahName: `سورة ${item.surahName}`
+            });
+
+            playStreamUrl(streamUrl, `بث مباشر: سورة ${item.surahName}`, item.reciterName, false);
+            showToast(`بدأ الآن بث سورة ${item.surahName}`, 'success');
+        }
+
+        function playNextInQueue() {
+            if (state.broadcastQueue.length === 0) {
+                showToast('لا توجد تلاوات في قائمة الانتظار حالياً', 'info');
+                return;
+            }
+            broadcastQueueItemNow(state.broadcastQueue[0].id);
+        }
+
+        // 14. البث الحي عبر الميكروفون (Web Audio API Visualizer + Live Mic Simulation)
+        async function toggleMicrophoneBroadcast() {
+            const btn = document.getElementById('toggleMicStreamBtn');
+            const badge = document.getElementById('micStatusBadge');
+
+            if (state.mic.isActive) {
+                // إيقاف الميكروفون
+                stopMicrophoneBroadcast();
+                btn.className = 'w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs font-bold shadow transition flex items-center justify-center gap-2';
+                btn.innerHTML = '<i class="fa-solid fa-microphone-lines"></i><span>بدء البث المباشر بصوتي (الميكروفون)</span>';
+                badge.textContent = 'مغلق';
+                badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold';
+                showToast('تم إنهاء البث الصوتي من الميكروفون', 'info');
+                return;
+            }
+
+            try {
+                // إيقاف المشغل المسجل حتى لا يحدث تداخل صوتي
+                audio.pause();
+                state.isPlaying = false;
+                updatePlayerUIState();
+
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                state.mic.stream = stream;
+                state.mic.isActive = true;
+
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const source = audioCtx.createMediaStreamSource(stream);
+                const analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 64;
+                source.connect(analyser);
+
+                state.mic.audioContext = audioCtx;
+                state.mic.analyser = analyser;
+
+                const customTitle = document.getElementById('micBroadcastTitleInput').value.trim() || 'تلاوة حية مباشرة';
+                updateGlobalBroadcastMetadata({
+                    sourceType: 'mic',
+                    title: `🎙️ بث حي الآن: ${customTitle}`,
+                    subtitle: 'بث مباشر بالصوت الحي من مقرأة الموقع',
+                    url: '',
+                    reciterName: 'بث مباشر (الميكروفون)',
+                    surahName: customTitle
+                });
+
+                btn.className = 'w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-red-400 border border-red-500/40 text-xs font-bold shadow transition flex items-center justify-center gap-2';
+                btn.innerHTML = '<i class="fa-solid fa-stop"></i><span>إيقاف البث من الميكروفون</span>';
+                badge.textContent = 'على الهواء LIVE';
+                badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-red-600 text-white font-bold animate-pulse';
+
+                drawMicVisualizer();
+                showToast('الميكروفون متصل الآن! أنت تبث على الهواء مباشرة.', 'success');
+            } catch (err) {
+                console.warn('Mic access denied or unavailable:', err);
+                showToast('تعذر الوصول إلى الميكروفون. يرجى السماح بصلاحية الميكروفون في المتصفح.', 'error');
+            }
+        }
+
+        function drawMicVisualizer() {
+            const canvas = document.getElementById('micVisualizerCanvas');
+            if (!canvas || !state.mic.analyser || !state.mic.isActive) return;
+
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            const bufferLength = state.mic.analyser.frequencyBinCount;
+            const dataArray = new Uint8Array(bufferLength);
+
+            function renderFrame() {
+                if (!state.mic.isActive) return;
+                state.mic.animationId = requestAnimationFrame(renderFrame);
+                state.mic.analyser.getByteFrequencyData(dataArray);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const barWidth = (canvas.width / bufferLength) * 1.8;
+                let x = 0;
+                let sum = 0;
+
+                for (let i = 0; i < bufferLength; i++) {
+                    const barHeight = (dataArray[i] / 255) * canvas.height;
+                    sum += dataArray[i];
+
+                    ctx.fillStyle = barHeight > canvas.height * 0.7 ? '#ef4444' : '#d4af37';
+                    ctx.fillRect(x, canvas.height - barHeight, barWidth - 2, barHeight);
+                    x += barWidth;
+                }
+
+                const avg = sum / bufferLength;
+                const db = avg > 0 ? Math.round(20 * Math.log10(avg / 255)) : -60;
+                document.getElementById('micDbLevel').textContent = `${db} dB`;
+            }
+            renderFrame();
+        }
+
+        function stopMicrophoneBroadcast() {
+            state.mic.isActive = false;
+            if (state.mic.animationId) cancelAnimationFrame(state.mic.animationId);
+            if (state.mic.stream) {
+                state.mic.stream.getTracks().forEach(track => track.stop());
+            }
+            if (state.mic.audioContext) {
+                state.mic.audioContext.close();
+            }
+            document.getElementById('micDbLevel').textContent = '-∞ dB';
+        }
+
+        // 15. العدادات الحية (مدة البث وعدد المستمعين المتغير بشكل واقعي)
+        function startLiveTimers() {
+            setInterval(() => {
+                if (!state.broadcast.isOnAir) return;
+
+                // تحديث مدة البث
+                state.broadcast.uptimeSeconds++;
+                const hrs = Math.floor(state.broadcast.uptimeSeconds / 3600);
+                const mins = Math.floor((state.broadcast.uptimeSeconds % 3600) / 60);
+                const secs = state.broadcast.uptimeSeconds % 60;
+                document.getElementById('broadcastUptime').textContent = 
+                    `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                // تحديث طفيف لعدد المستمعين كل 4 ثوانٍ
+                if (state.broadcast.uptimeSeconds % 4 === 0) {
+                    const delta = Math.floor(Math.random() * 7) - 3;
+                    state.broadcast.listeners = Math.max(120, state.broadcast.listeners + delta);
+                    const formatted = state.broadcast.listeners.toLocaleString('en-US');
+                    document.getElementById('headerListenersCount').textContent = formatted;
+                    document.getElementById('bannerListenersCount').textContent = formatted;
+                    document.getElementById('adminListenersCount').textContent = formatted;
+                }
+            }, 1000);
+        }
+
+        // 16. نافذة مشاركة الرابط ونسخه
+        function openShareModal() {
+            const modal = document.getElementById('shareModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('shareModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyShareLink() {
+            const input = document.getElementById('shareUrlInput');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رابط البث المباشر إلى الحافظة!', 'success');
+            } catch (e) {
+                showToast('يرجى نسخ الرابط يدوياً من الحقل', 'info');
+            }
+        }
+
+        // 17. نظام الإشعارات الأنيق (Toast System)
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-emerald-900 border-gold-500 text-white',
+                error: 'bg-red-900 border-red-400 text-white',
+                info: 'bg-slate-900 border-gold-500/60 text-white'
+            };
+
+            const icons = {
+                success: 'fa-circle-check text-gold-400',
+                error: 'fa-circle-exclamation text-red-400',
+                info: 'fa-circle-info text-gold-400'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-0 opacity-100 ${colors[type] || colors.info}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type] || icons.info} text-base"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
